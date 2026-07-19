@@ -1,13 +1,102 @@
-{% extends "layout.html" %}
+{% extends 'layouts/portal.html' %}
 
 {% block content %}
-<div class="container py-4">
-  <div class="card shadow-sm">
-    <div class="card-body">
-      <h1 class="h3 mb-3">Espace Administrateur</h1>
-      <p class="lead mb-2">Bienvenue, {{ current_user.full_name or current_user.email }}</p>
-      <span class="badge bg-primary">Administrator</span>
+<div class="portal-dashboard">
+  <section class="section-card">
+    <p class="page-subtitle">Bonjour {{ (current_user.first_name) }}</p>
+    <h1 class="page-title">Bienvenue dans votre espace d'administration.</h1>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="stats-card dashboard-summary-card text-center">
+      <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-4">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <p class="stats-value">{{ stats.users }}</p>
+      <p class="stats-title mt-2">Utilisateurs</p>
+    </article>
+
+    <article class="stats-card dashboard-summary-card text-center">
+      <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-4">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <p class="stats-value">{{ stats.roles }}</p>
+      <p class="stats-title mt-2">Rôles</p>
+    </article>
+
+    <article class="stats-card dashboard-summary-card text-center">
+      <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-4">
+        <i class="bi bi-key-fill"></i>
+      </div>
+      <p class="stats-value">{{ stats.permissions }}</p>
+      <p class="stats-title mt-2">Permissions</p>
+    </article>
+
+    <article class="stats-card dashboard-summary-card text-center">
+      <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-4">
+        <i class="bi bi-journal-text"></i>
+      </div>
+      <p class="stats-value">{{ stats.audit_events }}</p>
+      <p class="stats-title mt-2">Journaux d'audit</p>
+    </article>
+  </section>
+
+  <section class="section-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="page-title">Actions rapides</h2>
+      </div>
     </div>
-  </div>
+    <div class="dashboard-grid">
+      <a href="{{ url_for('admin.create_user') }}" class="section-card action-card text-decoration-none text-reset">
+        <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-3">
+          <i class="bi bi-person-plus"></i>
+        </div>
+        <p class="page-title">Créer un utilisateur</p>
+        <p class="text-muted">Ajouter un nouveau membre et lui attribuer un rôle.</p>
+      </a>
+
+      <a href="{{ url_for('admin.list_users') }}" class="section-card action-card text-decoration-none text-reset">
+        <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-3">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <p class="page-title">Gérer les utilisateurs</p>
+        <p class="text-muted">Voir la liste des utilisateurs et leurs statuts.</p>
+      </a>
+
+      <a href="{{ url_for('admin.index') }}" class="section-card action-card text-decoration-none text-reset">
+        <div class="stats-icon stats-icon-large bg-primary-light text-primary mb-3">
+          <i class="bi bi-shield-lock"></i>
+        </div>
+        <p class="page-title">Voir les rôles</p>
+        <p class="text-muted">Consulter les rôles disponibles et leurs permissions.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="page-title">Activité récente</h2>
+      <button class="btn btn-secondary btn-sm disabled" type="button" aria-disabled="true">Voir tout</button>
+    </div>
+    <div class="dashboard-grid">
+      {% for event in audit_logs[:5] %}
+        <article class="stats-card">
+          <div>
+            <p class="stats-title">{{ event.action }}</p>
+            <p class="text-muted small">{{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+            <p class="text-muted small">{{ event.resource_type or 'system' }} {{ event.resource_id or '' }}</p>
+          </div>
+          <div class="stats-icon bg-primary-light text-primary">
+            <i class="bi bi-activity"></i>
+          </div>
+        </article>
+      {% else %}
+        <div class="section-card">
+          <p class="text-muted mb-0">Aucune activité récente.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
 </div>
 {% endblock %}

@@ -6,33 +6,34 @@ from app.models import Permission, Role
 
 
 PERMISSIONS = [
-    "create_case",
-    "read_case",
-    "update_case",
-    "delete_case",
+    "view_case",
     "upload_document",
-    "download_document",
     "manage_users",
-    "view_audit_logs",
+    "manage_cases",
+    "manage_documents",
 ]
 
 ROLE_PERMISSIONS = {
-    "Administrator": PERMISSIONS,
-    "Lawyer": [
-        "create_case",
-        "read_case",
-        "update_case",
+    "Administrator": [
+        "view_case",
         "upload_document",
-        "download_document",
+        "manage_users",
+        "manage_cases",
+        "manage_documents",
     ],
     "Consultant": [
-        "read_case",
+        "view_case",
         "upload_document",
-        "download_document",
+        "manage_cases",
+        "manage_documents",
+    ],
+    "Lawyer": [
+        "view_case",
+        "upload_document",
     ],
     "Client": [
-        "read_case",
-        "download_document",
+        "view_case",
+        "upload_document",
     ],
 }
 
@@ -90,16 +91,29 @@ def seed_roles(permissions):
     return roles, created
 
 
+def remove_obsolete_permissions(desired_permissions):
+    existing_permissions = Permission.query.filter(
+        ~Permission.name.in_(desired_permissions)
+    ).all()
+    removed = 0
+    for permission in existing_permissions:
+        db.session.delete(permission)
+        removed += 1
+    return removed
+
+
 def main():
     app = get_app()
     with app.app_context():
         permissions, permission_created = seed_permissions()
         roles, role_created = seed_roles(permissions)
+        obsolete_removed = remove_obsolete_permissions(PERMISSIONS)
         db.session.commit()
 
         print("RBAC seeding terminé")
         print(f"Permissions créées : {permission_created}")
         print(f"Rôles créés : {role_created}")
+        print(f"Permissions obsolètes supprimées : {obsolete_removed}")
         print("Rôles et permissions configurés :")
         for role_name, role in roles.items():
             permission_names = [permission.name for permission in role.permissions]

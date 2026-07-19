@@ -1,0 +1,41 @@
+{% extends 'layouts/public.html' %}
+
+{% block content %}
+<section class="bg-navy text-white py-5 text-center">
+  <div class="container">
+    <h1 class="fw-bold">Nos Services</h1>
+  </div>
+</section>
+
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-3 card-service">
+          <div class="card-body">
+            <h5 class="card-title">Assistance Comptable Et Fiscale</h5>
+            <p class="card-text">Tenue comptable, déclarations fiscales et reporting.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 card-service">
+          <div class="card-body">
+            <h5 class="card-title">Recrutement, Intérim & Payes</h5>
+            <p class="card-text">Recrutement, gestion d'intérim, portage salarial et paie.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 card-service">
+          <div class="card-body">
+            <h5 class="card-title">Étude Et Élaboration De Projets</h5>
+            <p class="card-text">Montage financier, études de faisabilité et accompagnement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

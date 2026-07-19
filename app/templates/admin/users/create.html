@@ -1,0 +1,56 @@
+{% extends 'layouts/portal.html' %}
+
+{% block content %}
+<div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div>
+    <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Admin</p>
+    <h1 class="mt-2 text-3xl font-semibold text-slate-900">Create user</h1>
+  </div>
+  <form method="post" class="mt-6">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.email.label(class_="form-label") }}
+      {{ form.email(class_="form-control", placeholder="user@example.com") }}
+      {% for error in form.email.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.first_name.label(class_="form-label") }}
+      {{ form.first_name(class_="form-control") }}
+      {% for error in form.first_name.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.last_name.label(class_="form-label") }}
+      {{ form.last_name(class_="form-control") }}
+      {% for error in form.last_name.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.password.label(class_="form-label") }}
+      {{ form.password(class_="form-control") }}
+      {% for error in form.password.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.confirm_password.label(class_="form-label") }}
+      {{ form.confirm_password(class_="form-control") }}
+      {% for error in form.confirm_password.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.role.label(class_="form-label") }}
+      {{ form.role(class_="form-select") }}
+      {% for error in form.role.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Create User</button>
+  </form>
+</div>
+{% endblock %}

@@ -24,9 +24,10 @@ class CaseCreateForm(FlaskForm):
         "Description",
         validators=[Length(max=2000)],
     )
-    client_id = StringField(
-        "Client ID",
-        validators=[DataRequired(), Length(max=36)],
+    client_id = SelectField(
+        "Client",
+        choices=[],
+        validators=[DataRequired()],
     )
     submit = SubmitField("Create Case")
 

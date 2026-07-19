@@ -58,6 +58,25 @@ def login(client, email, password, next_url=None):
     return client.post(url, data=data, follow_redirects=False)
 
 
+def test_portal_login_route_is_available(client):
+    resp = client.get("/portal/login")
+    assert resp.status_code == 200
+
+
+def test_guest_portal_view_hides_sidebar(client):
+    resp = client.get("/portal/login")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'class="portal-sidebar"' not in html
+    assert 'class="portal-main"' in html
+
+
+def test_legacy_login_redirects_to_portal_login(client):
+    resp = client.get("/login", follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers.get("Location", "").endswith("/portal/login")
+
+
 def test_successful_registration(client, app):
     resp = register(client, "user@example.com", "StrongPass1!")
     assert resp.status_code in (302,)

@@ -5,7 +5,7 @@ from flask_login import current_user
 
 
 def _redirect_to_login():
-    return redirect(url_for("public.login", next=request.path))
+    return redirect(url_for("auth.login", next=request.path))
 
 
 def _render_forbidden():

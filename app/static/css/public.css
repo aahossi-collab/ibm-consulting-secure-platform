@@ -1,0 +1,15 @@
+/* Custom styles for IBM Consulting public site */
+.bg-navy { background-color: #1B2B6B !important; }
+.text-navy { color: #1B2B6B !important; }
+.btn-navy { background-color: #1B2B6B; color: #fff; border: none; }
+.btn-navy:hover { background-color: #152259; color: #fff; }
+.navbar { min-height: 75px; }
+.navbar-custom { background-color: #1B2B6B; }
+.hero-section { padding: 80px 0; }
+.section-padding { padding: 60px 0; }
+.card-service { border: none; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
+.placeholder-img { width: 400px; height: 300px; display: block; }
+.min-vh-75 { min-height: 75vh; }
+.footer-link { color: #fff; text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+.cta-banner { padding: 40px 0; }

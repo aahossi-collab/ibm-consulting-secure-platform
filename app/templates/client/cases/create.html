@@ -1,0 +1,40 @@
+{% extends 'layouts/portal.html' %}
+
+{% block content %}
+<div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm max-w-3xl">
+  <div>
+    <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Create case</p>
+    <h1 class="mt-2 text-3xl font-semibold text-slate-900">Create a new case</h1>
+  </div>
+
+  <form method="post" class="mt-6">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.title.label(class_="form-label") }}
+      {{ form.title(class_="form-control") }}
+      {% for error in form.title.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.description.label(class_="form-label") }}
+      {{ form.description(class_="form-control", rows=4) }}
+      {% for error in form.description.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.client_id.label(class_="form-label") }}
+      {{ form.client_id(class_="form-select") }}
+      {% for error in form.client_id.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Case</button>
+  </form>
+</div>
+{% endblock %}
