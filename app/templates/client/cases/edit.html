@@ -1,0 +1,49 @@
+{% extends 'layouts/portal.html' %}
+
+{% block content %}
+<div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm max-w-3xl">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Edit case</p>
+      <h1 class="mt-2 text-3xl font-semibold text-slate-900">Edit case details</h1>
+      <p class="text-sm text-slate-500 mt-2">
+        <span class="badge bg-light text-primary border border-primary">{{ case.reference }}</span>
+      </p>
+    </div>
+    <form action="{{ url_for('client.close_case', case_id=case.id) }}" method="post">
+      {{ form.hidden_tag() }}
+      <button type="submit" class="btn btn-outline-danger">Close Case</button>
+    </form>
+  </div>
+
+  <form method="post" class="mt-6">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.title.label(class_="form-label") }}
+      {{ form.title(class_="form-control") }}
+      {% for error in form.title.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.description.label(class_="form-label") }}
+      {{ form.description(class_="form-control", rows=4) }}
+      {% for error in form.description.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.status.label(class_="form-label") }}
+      {{ form.status(class_="form-select") }}
+      {% for error in form.status.errors %}
+        <div class="form-text text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

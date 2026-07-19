@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask, redirect, url_for
 
 from config import config_by_name
 from .extensions import csrf, db, login_manager, migrate, limiter
@@ -10,6 +10,7 @@ from .client import client_bp
 from .admin import admin_bp
 from .consultant import consultant_bp
 from .dashboard import dashboard_bp
+from .portal import portal_bp
 from . import models  # noqa: F401
 
 
@@ -45,31 +46,66 @@ def register_extensions(app):
 
 def register_blueprints(app):
     app.register_blueprint(public_bp)
-    app.register_blueprint(auth_bp, url_prefix="/auth")
-    # Expose common auth endpoints at root paths for UX (/login, /register, /logout)
-    # Map public-friendly endpoints to the existing auth view functions.
-    # Use distinct endpoint names so we don't overwrite blueprint endpoints.
+    app.register_blueprint(auth_bp, url_prefix="/portal")
+    app.register_blueprint(client_bp, url_prefix="/portal/client")
+    app.register_blueprint(consultant_bp, url_prefix="/portal/consultant")
+    app.register_blueprint(dashboard_bp, url_prefix="/portal")
+    app.register_blueprint(admin_bp, url_prefix="/portal/admin")
+    app.register_blueprint(portal_bp, url_prefix="/portal")
+
     if "auth.login" in app.view_functions:
         app.add_url_rule(
             "/login",
-            endpoint="public.login",
-            view_func=app.view_functions.get("auth.login"),
+            endpoint="legacy.login",
+            view_func=lambda: redirect(url_for("auth.login")),
+            methods=["GET", "POST"],
+        )
+        app.add_url_rule(
+            "/auth/login",
+            endpoint="legacy.auth_login",
+            view_func=lambda: redirect(url_for("auth.login")),
+            methods=["GET", "POST"],
         )
     if "auth.register" in app.view_functions:
         app.add_url_rule(
-            "/register",
-            endpoint="public.register",
-            view_func=app.view_functions.get("auth.register"),
+            "/auth/register",
+            endpoint="legacy.auth_register",
+            view_func=lambda: redirect(url_for("auth.register")),
+            methods=["GET", "POST"],
         )
     if "auth.logout" in app.view_functions:
         app.add_url_rule(
             "/logout",
-            endpoint="public.logout",
-            view_func=app.view_functions.get("auth.logout"),
+            endpoint="legacy.logout",
+            view_func=lambda: redirect(url_for("auth.logout")),
+            methods=["GET"],
         )
-    app.register_blueprint(client_bp, url_prefix="/client")
-    app.register_blueprint(consultant_bp, url_prefix="/consultant")
-    app.register_blueprint(dashboard_bp, url_prefix="/dashboard")
-    app.register_blueprint(admin_bp, url_prefix="/admin")
-    # Prefer public-facing login endpoint for Flask-Login redirects
-    login_manager.login_view = "public.login"
+        app.add_url_rule(
+            "/auth/logout",
+            endpoint="legacy.auth_logout",
+            view_func=lambda: redirect(url_for("auth.logout")),
+            methods=["GET"],
+        )
+    if "auth.reset_password_request" in app.view_functions:
+        app.add_url_rule(
+            "/auth/reset-password",
+            endpoint="legacy.auth_reset_password_request",
+            view_func=lambda: redirect(url_for("auth.reset_password_request")),
+            methods=["GET", "POST"],
+        )
+    if "auth.reset_password" in app.view_functions:
+        app.add_url_rule(
+            "/auth/reset-password/<token>",
+            endpoint="legacy.auth_reset_password",
+            view_func=lambda token: redirect(url_for("auth.reset_password", token=token)),
+            methods=["GET", "POST"],
+        )
+    if "dashboard.index" in app.view_functions:
+        app.add_url_rule(
+            "/dashboard",
+            endpoint="legacy.dashboard",
+            view_func=lambda: redirect(url_for("dashboard.index")),
+            methods=["GET"],
+        )
+
+    login_manager.login_view = "auth.login"

@@ -6,7 +6,7 @@ from werkzeug.utils import secure_filename
 from flask import current_app
 
 from app.extensions import db
-from app.models import Document
+from app.models import Case, Client, Document
 
 
 class DocumentService:
@@ -34,7 +34,7 @@ class DocumentService:
         return True
 
     @staticmethod
-    def upload_document(file_storage, title: str, case_id, confidential: bool = False):
+    def upload_document(file_storage, title: str, case_id, confidential: bool = False, uploader_id=None):
         if not file_storage:
             raise ValueError("No file provided")
 
@@ -59,7 +59,7 @@ class DocumentService:
             raise ValueError("Malicious file content detected")
 
         existing = (
-            Document.query.filter_by(case_id=case_id, title=title)
+            Document.query.filter_by(case_id=str(case_id), title=title)
             .order_by(Document.version.desc())
             .first()
         )
@@ -74,7 +74,8 @@ class DocumentService:
             version=version,
             confidential=confidential,
             parent_id=existing.id if existing else None,
-            case_id=case_id,
+            case_id=str(case_id),
+            uploader_id=str(uploader_id) if uploader_id is not None else None,
         )
         db.session.add(document)
         db.session.commit()
@@ -82,7 +83,37 @@ class DocumentService:
 
     @staticmethod
     def get_document(document_id):
-        return Document.query.get_or_404(document_id)
+        return Document.query.get_or_404(str(document_id))
+
+    @staticmethod
+    def is_document_owner(document_id, user):
+        if user is None or not user.has_role("Client"):
+            return True
+
+        return (
+            Document.query.join(Document.case)
+            .join(Case.client)
+            .filter(
+                Document.id == str(document_id),
+                Client.user_id == str(user.id),
+            )
+            .first()
+            is not None
+        )
+
+    @staticmethod
+    def is_document_uploader(document_id, user):
+        if user is None or not user.has_role("Client"):
+            return True
+
+        return (
+            Document.query.filter(
+                Document.id == str(document_id),
+                Document.uploader_id == str(user.id),
+            )
+            .first()
+            is not None
+        )
 
     @staticmethod
     def download_document(document_id):
@@ -90,7 +121,7 @@ class DocumentService:
 
     @staticmethod
     def delete_document(document_id):
-        document = Document.query.get_or_404(document_id)
+        document = Document.query.get_or_404(str(document_id))
         if os.path.exists(document.storage_path):
             os.remove(document.storage_path)
         db.session.delete(document)

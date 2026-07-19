@@ -9,6 +9,15 @@ class Client(BaseModel):
     email = db.Column(db.String(255), nullable=True)
     phone = db.Column(db.String(60), nullable=True)
     address = db.Column(db.Text, nullable=True)
+    user_id = db.Column(
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
+    )
+    user = db.relationship(
+        "User",
+        backref=db.backref("client_profile", uselist=False),
+    )
 
     cases = db.relationship(
         "Case",

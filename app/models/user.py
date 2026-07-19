@@ -112,3 +112,11 @@ class User(BaseModel, UserMixin):
                 ).strip().lower() == permission_name_normalized:
                     return True
         return False
+
+    @property
+    def display_name(self) -> str:
+        if self.full_name:
+            return self.full_name
+        if self.email:
+            return self.email.split("@")[0]
+        return "Utilisateur"

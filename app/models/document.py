@@ -20,9 +20,18 @@ class Document(BaseModel):
         db.ForeignKey("cases.id", ondelete="CASCADE"),
         nullable=False,
     )
+    uploader_id = db.Column(
+        db.ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
     case = db.relationship(
         "Case",
         back_populates="documents",
+    )
+    uploader = db.relationship(
+        "User",
+        backref=db.backref("uploaded_documents", lazy="dynamic"),
+        foreign_keys=[uploader_id],
     )
     parent = db.relationship(
         "Document",

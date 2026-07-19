@@ -5,6 +5,12 @@ from .base import BaseModel
 class Case(BaseModel):
     __tablename__ = "cases"
 
+    reference = db.Column(
+        db.String(20),
+        unique=True,
+        nullable=False,
+        index=True,
+    )
     title = db.Column(db.String(255), nullable=False)
     description = db.Column(db.Text, nullable=True)
     status = db.Column(db.String(80), nullable=False, default="new")

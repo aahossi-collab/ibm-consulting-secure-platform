@@ -1,0 +1,34 @@
+{% extends 'layouts/public.html' %}
+
+{% block content %}
+<section class="bg-navy text-white py-5 text-center">
+  <div class="container">
+    <h1 class="fw-bold">Contact</h1>
+  </div>
+</section>
+
+<section class="section-padding bg-white">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5">
+        <h4>Coordonnées</h4>
+        <p><i class="bi bi-geo-alt-fill me-2"></i>Quartier Prototype, Cotonou, Bénin</p>
+        <p><i class="bi bi-telephone-fill me-2"></i>+229 90 00 00 00</p>
+        <p><i class="bi bi-envelope-fill me-2"></i>contact@ibm-consulting-benin.example</p>
+      </div>
+      <div class="col-md-7">
+        <form method="post" action="{{ url_for('public.contact') }}">
+          <div class="row g-3">
+            <div class="col-md-6"><input name="name" class="form-control" placeholder="Nom" required></div>
+            <div class="col-md-6"><input name="email" type="email" class="form-control" placeholder="Email" required></div>
+            <div class="col-12"><input name="subject" class="form-control" placeholder="Sujet"></div>
+            <div class="col-12"><textarea name="message" class="form-control" rows="6" placeholder="Message" required></textarea></div>
+            <div class="col-12 text-end"><button class="btn btn-navy" type="submit">Envoyer</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'layouts/portal.html' %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+    <div>
+      <p class="text-uppercase small fw-semibold text-primary mb-1">Gestion des dossiers</p>
+      <h1 class="page-title mb-1">Gestion des dossiers</h1>
+      <p class="page-subtitle mb-0">Consultez et gérez les dossiers des clients.</p>
+    </div>
+    <a href="{{ url_for('client.create_case') }}" class="btn btn-primary btn-lg px-4 py-2">
+      <i class="bi bi-plus-lg me-2"></i>Nouveau dossier
+    </a>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <form method="get" action="{{ url_for('client.list_cases') }}" class="row g-3 align-items-center">
+        <div class="col-12 col-lg-6">
+          <div class="input-group input-group-lg shadow-sm rounded-3 overflow-hidden border border-200">
+            <span class="input-group-text bg-white border-0"><i class="bi bi-search"></i></span>
+            <input
+              type="search"
+              name="q"
+              value="{{ query }}"
+              class="form-control border-0"
+              placeholder="Rechercher un dossier..."
+              aria-label="Rechercher un dossier"
+            />
+          </div>
+        </div>
+
+        {% set status_filter = request.args.get('status', 'all') %}
+        <input type="hidden" name="status" value="{{ status_filter }}">
+
+        <div class="col-12 col-lg-6">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="text-muted small">Filtres :</span>
+            {% for value, label in [('all', 'Tous'), ('new', 'New'), ('in_progress', 'In Progress'), ('closed', 'Closed')] %}
+              <button
+                type="submit"
+                name="status"
+                value="{{ value }}"
+                class="btn btn-sm {% if status_filter == value %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+                {{ label }}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% set filtered_cases = cases if status_filter == 'all' else cases|selectattr('status', 'equalto', status_filter)|list %}
+
+  {% if filtered_cases %}
+    <div class="card border-0 shadow-sm overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="py-3">Référence</th>
+              <th class="py-3">Titre</th>
+              <th class="py-3">Description</th>
+              <th class="py-3">Client</th>
+              <th class="py-3">Statut</th>
+              <th class="py-3">Créé le</th>
+              <th class="py-3 text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for case in filtered_cases %}
+              <tr class="align-middle">
+                <td class="fw-semibold text-nowrap text-primary">
+                  <span class="badge bg-light text-primary border border-primary">{{ case.reference }}</span>
+                </td>
+                <td class="fw-semibold text-nowrap">{{ case.title }}</td>
+                <td class="text-muted">
+                  {{ case.description[:100] }}{% if case.description and case.description|length > 100 %}…{% endif %}
+                </td>
+                <td class="text-muted text-nowrap">{{ case.client.name }}</td>
+                <td class="text-nowrap">
+                  {% if case.status == 'new' %}
+                    <span class="badge rounded-pill bg-primary">New</span>
+                  {% elif case.status == 'in_progress' %}
+                    <span class="badge rounded-pill bg-warning text-dark">In Progress</span>
+                  {% elif case.status == 'closed' %}
+                    <span class="badge rounded-pill bg-success">Closed</span>
+                  {% else %}
+                    <span class="badge rounded-pill bg-secondary">{{ case.status|replace('_', ' ')|title }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-nowrap">{{ case.created_at.strftime('%Y-%m-%d') }}</td>
+                <td class="text-end">
+                  {% if current_user.has_permission('view_case') %}
+                    <a href="{{ url_for('client.list_documents', case_id=case.id) }}" class="btn btn-sm btn-outline-primary me-1" title="Voir">
+                      <i class="bi bi-eye"></i>
+                    </a>
+                  {% endif %}
+                  {% if current_user.has_permission('manage_cases') %}
+                    <a href="{{ url_for('client.update_case', case_id=case.id) }}" class="btn btn-sm btn-outline-secondary me-1" title="Modifier">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="card border-0 shadow-sm p-5 text-center">
+      <div class="d-flex flex-column align-items-center justify-content-center gap-3">
+        <i class="bi bi-folder-x display-4 text-secondary"></i>
+        <div>
+          <h2 class="h5 mb-2">Aucun dossier disponible.</h2>
+          <p class="text-muted mb-3">Créez un nouveau dossier pour commencer la gestion des dossiers client.</p>
+          <a href="{{ url_for('client.create_case') }}" class="btn btn-primary btn-lg px-4">
+            <i class="bi bi-plus-lg me-2"></i>Créer un dossier
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

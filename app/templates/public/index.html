@@ -1,5 +1,339 @@
-{% extends "layout.html" %}
+{% extends 'layouts/public.html' %}
 
 {% block content %}
-<h1>Public Home</h1>
+
+<!-- Section 1: Hero -->
+<section class="hero-section position-relative" style="background-color: #FFFFFF; background-image: url('{{ url_for('static', filename='images/pattern_hero.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; width: 100%; min-height: 90vh; padding: 0; margin: 0;">
+  <div class="container">
+    <div class="row align-items-center" style="min-height: 90vh;">
+
+      <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+        <h1 class="display-4 fw-bold text-navy mb-3" style="color: #1B2B6B;">
+          Optimisez Votre Gestion<br>Comptable et Fiscale
+        </h1>
+        <hr style="width: 60px; border: 3px solid #1B2B6B; opacity: 1;" class="mb-4">
+        <p class="text-muted mb-4" style="font-size: 1rem; line-height: 1.7; color: #6c757d;">
+          Bénéficiez d'une expertise de haut niveau pour sécuriser et optimiser vos finances,
+          tout en garantissant une gestion rigoureuse et conforme aux réglementations en vigueur.
+          Profitez d'un accompagnement stratégique sur mesure pour assurer la stabilité
+          et la croissance de votre entreprise.
+        </p>
+        <a href="{{ url_for('public.about') }}" class="btn btn-navy px-4 py-2 text-uppercase fw-semibold">
+          Nous Découvrir
+        </a>
+      </div>
+
+      <div class="col-lg-6 col-md-12 d-flex justify-content-center">
+        <div style="width:480px; max-width:100%; border-radius:50%; overflow:hidden;">
+          <img src="{{ url_for('static', filename='images/hero_image.png') }}" alt="IBM Consulting Bénin" class="img-fluid" style="width:100%; height:auto; display:block; border:0; outline:0;">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Nos services -->
+<section class="section-padding" style="background-color: #1B2B6B; padding: 120px 0;">
+  <div class="container">
+    <h2 class="text-center text-white fw-bold mb-4">Nos services</h2>
+    <hr style="width: 60px; border: 3px solid #ffffff; opacity: 1; margin: 0 auto 40px auto;">
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 text-center p-4" style="border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-calculator" style="font-size: 2.5rem; color: #1B2B6B;"></i>
+          </div>
+          <h5 class="fw-bold text-navy mb-2">Assistance Comptable Et Fiscale</h5>
+          <p class="text-muted mb-3">Nous vous accompagnons dans la gestion de vos obligations comptables et fiscales pour garantir la conformité de votre entreprise. Que ce soit pour l'organisation de votre comptabilité, la préparation des états financiers ou la gestion fiscale, notre expertise vous permet de sécuriser et d'optimiser vos finances, tout en respectant les réglementations en vigueur.</p>
+          <a href="{{ url_for('public.services') }}" style="color: #1B2B6B; text-decoration: underline;">En savoir plus</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 text-center p-4" style="border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-people" style="font-size: 2.5rem; color: #1B2B6B;"></i>
+          </div>
+          <h5 class="fw-bold text-navy mb-2">Recrutement, Intérim, Portage Salarial Et Externalisation De Payes</h5>
+          <p class="text-muted mb-3">Simplifiez la gestion de vos ressources humaines avec nos services de recrutement, d'intérim, de portage salarial, et d'externalisation de payes. Nous vous aidons à trouver le bon talent, à gérer vos besoins en personnel temporaire ou permanent, et à déléguer la gestion de vos salaires pour une efficacité maximale.</p>
+          <a href="{{ url_for('public.services') }}" style="color: #1B2B6B; text-decoration: underline;">En savoir plus</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 text-center p-4" style="border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-clipboard-data" style="font-size: 2.5rem; color: #1B2B6B;"></i>
+          </div>
+          <h5 class="fw-bold text-navy mb-2">Étude Et Élaboration De Projets</h5>
+          <p class="text-muted mb-3">IBM Consulting vous accompagne dans la conception et la réalisation de vos projets. De l'analyse de faisabilité à la mise en œuvre, nous vous aidons à structurer vos idées et à élaborer des stratégies efficaces pour atteindre vos objectifs. Grâce à notre approche personnalisée, chaque projet est conçu pour répondre aux spécificités de votre entreprise.</p>
+          <a href="{{ url_for('public.services') }}" style="color: #1B2B6B; text-decoration: underline;">En savoir plus</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Votre partenaire privilégié -->
+<section style="background-color: #FFFFFF; padding: 80px 0;">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img
+          src="{{ url_for('static', filename='images/partenaire_blob.png') }}"
+          alt="Partenaire IBM Consulting"
+          style="max-width: 100%; width: 420px;">
+      </div>
+
+      <div class="col-md-6 ps-md-5">
+        <h2 class="fw-bold mb-4" style="color: #1B2B6B; font-size: 2.2rem;">
+          Votre partenaire privilégié
+        </h2>
+        <p style="color: #444; line-height: 1.8; font-size: 1rem;">
+          IBM Consulting est votre partenaire privilégié pour l'accompagnement
+          stratégique de votre entreprise. Spécialisés en conseil en gestion, assistance
+          comptable et fiscale, et ressources humaines, nous mettons notre expertise
+          au service des PME/PMI pour améliorer durablement leur performance.
+          Notre approche personnalisée garantit des solutions adaptées à vos besoins
+          spécifiques, soutenues par des valeurs solides d'engagement, d'intégrité et
+          d'innovation.
+        </p>
+        <a href="{{ url_for('public.about') }}"
+           class="btn mt-3 px-4 py-2"
+           style="background-color: #1B2B6B; color: #fff; border-radius: 4px;">
+          En Savoir plus
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Le crédo majeur -->
+<section style="background-color: #1B2B6B; padding: 80px 0;">
+  <div class="container">
+    <div class="row g-0 align-items-stretch">
+
+      <!-- Colonne gauche : texte -->
+      <div class="col-md-6 px-5 py-5">
+        <h2 class="fw-bold text-white mb-4" style="font-size: 2.2rem;">
+          Le crédo majeur d'IBM Consulting
+        </h2>
+        <p class="text-white mb-4" style="font-size: 1rem; line-height: 1.7;">
+          « Assister les Chefs d'entreprises, les Responsables d'ONG et d'Associations »
+          quels qu'ils soient pour la réussite de leur structure.
+        </p>
+
+        <div class="d-flex align-items-start mb-4">
+          <i class="bi bi-gear text-white me-3 mt-1" style="font-size: 2rem; min-width: 40px;"></i>
+          <p class="text-white mb-0" style="line-height: 1.7;">
+            Pour aider les clients à atteindre leurs objectifs, IBM Consulting met en
+            œuvre des outils professionnels éprouvés et aussi fait appel à des
+            compétences où qu'elles se trouvent.
+          </p>
+        </div>
+
+        <div class="d-flex align-items-start">
+          <i class="bi bi-person-check text-white me-3 mt-1" style="font-size: 2rem; min-width: 40px;"></i>
+          <p class="text-white mb-0" style="line-height: 1.7;">
+            Notre métier repose avant tout sur les compétences d'hommes et de
+            femmes toujours prêts à s'investir pour répondre aux attentes de leurs
+            clients dans le respect des engagements, l'échange, l'innovation
+            et l'intégrité.
+          </p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : deux images superposées -->
+      <div class="col-md-6 px-0 position-relative" style="min-height: 500px;">
+
+        <!-- Image de fond (homme qui signe) : prend toute la colonne -->
+        <img
+          src="{{ url_for('static', filename='images/credo_image2.png') }}"
+          alt="IBM Consulting"
+          style="
+            position: absolute;
+            top: 0; right: 0;
+            width: 60%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          ">
+
+        <!-- Image avant (homme avec laptop) : superposée, décalée à gauche et vers le bas -->
+        <img
+          src="{{ url_for('static', filename='images/credo_image1.png') }}"
+          alt="IBM Consulting équipe"
+          style="
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 65%;
+            height: 85%;
+            object-fit: cover;
+            display: block;
+            z-index: 2;
+          ">
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Nos Formations -->
+<section style="background-color: #FFFFFF; padding: 80px 0;">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-3" style="color: #1B2B6B;">Nos Formations</h2>
+    <hr style="width: 60px; border: 3px solid #1B2B6B; opacity: 1; margin: 0 auto 50px auto;">
+
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4" style="border: 1px solid #e0e0e0; border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-briefcase" style="font-size: 3rem; color: #f0a500;"></i>
+          </div>
+          <h5 class="fw-bold mb-3" style="color: #1B2B6B;">Formation Inter-Entreprise</h5>
+          <p style="color: #555; line-height: 1.7;">
+            Participez à nos sessions de formation regroupant des participants de différentes
+            entreprises. Ces formations favorisent les échanges d'expériences entre professionnels
+            de divers secteurs, offrant une perspective élargie et une compréhension enrichie des
+            sujets abordés.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4" style="border: 1px solid #e0e0e0; border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: #0d6efd;"></i>
+          </div>
+          <h5 class="fw-bold mb-3" style="color: #1B2B6B;">Formation Intra-Entreprise</h5>
+          <p style="color: #555; line-height: 1.7;">
+            Optimisez la montée en compétences de vos équipes grâce à nos formations internes,
+            conçues spécifiquement pour répondre aux besoins de votre entreprise. Ces formations
+            se déroulent au sein de votre organisation, permettant une personnalisation maximale
+            du contenu.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 text-center p-4" style="border: 1px solid #e0e0e0; border-radius: 8px;">
+          <div class="mb-3">
+            <i class="bi bi-award" style="font-size: 3rem; color: #f0a500;"></i>
+          </div>
+          <h5 class="fw-bold mb-3" style="color: #1B2B6B;">Formation Spécialisée</h5>
+          <p style="color: #555; line-height: 1.7;">
+            Nous proposons des formations pointues sur des sujets techniques ou sectoriels
+            spécifiques. Que ce soit dans le domaine comptable, fiscal, managérial ou RH,
+            nos formations spécialisées sont conçues pour approfondir des compétences clés
+            dans votre secteur d'activité.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center">
+      <a href="#" class="btn px-5 py-2 fw-semibold text-uppercase"
+         style="background-color: #1B2B6B; color: #fff; border-radius: 4px; letter-spacing: 1px;">
+        Voir Toute Nos Formations
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Section 6: CTA Banner -->
+<section style="
+  background-color: #888;
+  background-image: url('{{ url_for('static', filename='images/pattern.png') }}');
+  background-size: cover;
+  background-position: center;
+  padding: 80px 0;">
+  <div class="container">
+    <p class="text-center text-white fw-bold mb-0" style="font-size: 1.4rem; line-height: 1.8; max-width: 750px; margin: 0 auto;">
+      Confiez-Nous Vos Recrutements, La Gestion De Vos Intérimaires,
+      Et L'externalisation De Vos Payes Pour Gagner En Efficacité
+      Et En Tranquillité D'esprit.
+    </p>
+  </div>
+</section>
+
+<!-- Section 7: Nous Contacter -->
+<section style="background-color: #f8f9fa; padding: 80px 0;">
+  <div class="container">
+    <div class="row g-0 shadow-sm" style="border-radius: 8px; overflow: hidden;">
+
+      <!-- Colonne gauche : fond navy, infos contact -->
+      <div class="col-md-4 p-5" style="background-color: #1B2B6B;">
+        <h3 class="fw-bold text-white mb-4">IBM Consulting Bénin</h3>
+
+        <div class="d-flex align-items-start mb-4">
+          <i class="bi bi-geo-alt text-white me-3 mt-1" style="font-size: 1.5rem;"></i>
+          <div>
+            <p class="text-white mb-0">Quartier Prototype</p>
+            <p class="text-white mb-0">Cotonou, Bénin</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+          <i class="bi bi-telephone text-white me-3" style="font-size: 1.5rem;"></i>
+          <p class="text-white mb-0">+229 90 00 00 00</p>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <i class="bi bi-envelope text-white me-3" style="font-size: 1.5rem;"></i>
+          <p class="text-white mb-0">contact@ibm-consulting-benin.example</p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : formulaire -->
+      <div class="col-md-8 p-5" style="background-color: #ffffff;">
+        <h2 class="fw-bold mb-2" style="color: #1B2B6B;">Nous Contacter</h2>
+        <hr style="width: 50px; border: 3px solid #1B2B6B; opacity: 1; margin: 0 0 30px 0;">
+
+        <form method="POST" action="{{ url_for('public.contact') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder="Nom"
+                     style="border: none; border-bottom: 1px solid #ccc; border-radius: 0; background: transparent;">
+            </div>
+            <div class="col-md-6">
+              <input type="email" name="email" class="form-control" placeholder="Email"
+                     style="border: none; border-bottom: 1px solid #ccc; border-radius: 0; background: transparent;">
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <input type="text" name="subject" class="form-control" placeholder="Sujet"
+                     style="border: none; border-bottom: 1px solid #ccc; border-radius: 0; background: transparent;">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <textarea name="message" class="form-control" rows="5" placeholder="Message"
+                      style="border: none; border-bottom: 1px solid #ccc; border-radius: 0; background: transparent; resize: none;"></textarea>
+          </div>
+
+          <button type="submit" class="btn px-4 py-2 text-uppercase fw-semibold"
+                  style="background-color: #1B2B6B; color: #fff; border-radius: 4px;">
+            Envoyer
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 {% endblock %}
